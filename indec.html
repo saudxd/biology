@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مراجعة الأحياء 1-2 | نظام المسارات</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ocean:#0c4a6e;--ocean-light:#0284c7;
+  --leaf:#065f46;--leaf-light:#10b981;
+  --sun:#d97706;--sun-light:#f59e0b;
+  --bg1:#e0f2fe;--bg2:#d1fae5;
+  --card:#ffffff;--text:#0f172a;--muted:#64748b;
+  --border:#bae6fd;--danger:#dc2626;--success:#15803d;
+}
+body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:var(--text);line-height:1.9;min-height:100vh}
+.container{max-width:1120px;margin:0 auto;padding:0 18px}
+
+.site-header{
+  background:linear-gradient(135deg,var(--ocean),var(--leaf));
+  color:#fff;text-align:center;padding:24px 0 18px;
+  border-bottom:5px solid var(--sun);
+}
+.site-header h1{font-size:1.9rem}
+.site-header p{opacity:.9;margin-top:4px;font-size:.94rem}
+
+main{
+  background:var(--card);
+  border-radius:16px;
+  padding:30px 26px;
+  box-shadow:0 8px 24px rgba(12,74,110,.12);
+  min-height:520px;
+  margin:26px auto 55px;
+}
+
+/* 1) صفحة الترحيب */
+.welcome-page{text-align:center;padding:45px 20px;max-width:720px;margin:0 auto}
+.welcome-page .author{
+  display:inline-block;
+  background:#ecfdf5;
+  border:2px solid var(--leaf-light);
+  color:var(--leaf);
+  padding:5px 20px;
+  border-radius:25px;
+  font-weight:800;font-size:.95rem;
+  margin-bottom:18px;
+}
+.welcome-page h2{color:var(--ocean);font-size:2rem;margin-bottom:12px}
+.welcome-page p.lead{color:var(--muted);font-size:1.05rem;margin-bottom:28px}
+.welcome-page .btn-enter{
+  padding:15px 46px;font-size:1.12rem;
+  border-radius:14px;border:none;
+  background:linear-gradient(135deg,var(--ocean-light),var(--leaf-light));
+  color:#fff;font-weight:800;cursor:pointer;
+  box-shadow:0 8px 20px rgba(16,185,129,.35);
+  transition:all .25s;
+}
+.welcome-page .btn-enter:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,185,129,.45)}
+
+/* 2) الصفحة الرئيسية */
+.hub-page{text-align:center;padding:15px 5px}
+.hub-page h2{color:var(--ocean);font-size:1.6rem;margin-bottom:8px}
+.hub-page .sub{color:var(--muted);margin-bottom:28px}
+.hub-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:760px;margin:0 auto}
+.hub-tile{
+  background:linear-gradient(135deg,#f0f9ff,#ecfdf5);
+  border-radius:18px;padding:32px 22px;
+  border:2px solid var(--border);
+  cursor:pointer;transition:all .22s;text-align:center;
+}
+.hub-tile:hover{transform:translateY(-6px);box-shadow:0 12px 26px rgba(12,74,110,.15);border-color:var(--leaf-light)}
+.hub-tile .icon{font-size:2.6rem;margin-bottom:10px}
+.hub-tile h3{color:var(--ocean);font-size:1.35rem;margin-bottom:8px}
+.hub-tile p{color:var(--muted);font-size:.94rem}
+.hub-tile.exams{background:linear-gradient(135deg,#fffbeb,#fef3c7)}
+.hub-tile.exams:hover{border-color:var(--sun)}
+
+/* 3) قوائم الدروس والاختبارات */
+.list-page h2{color:var(--ocean);font-size:1.55rem;margin-bottom:6px;border-bottom:3px solid var(--sun);padding-bottom:10px}
+.list-page .hint{color:var(--muted);font-size:.93rem;margin-bottom:20px}
+.page-list{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.page-btn{
+  display:block;width:100%;text-align:right;
+  padding:16px 18px;border:2px solid var(--border);
+  border-radius:14px;background:#f0f9ff;
+  cursor:pointer;transition:all .2s;
+  font-size:1rem;font-weight:800;color:var(--ocean);
+}
+.page-btn:hover{background:#ecfdf5;border-color:var(--leaf-light);transform:translateX(-5px)}
+.page-btn .desc{display:block;font-size:.84rem;font-weight:500;color:var(--muted);margin-top:3px}
+.page-btn.exam-btn:hover{background:#fffbeb;border-color:var(--sun)}
+.page-btn.final-btn{
+  grid-column:1 / -1;
+  background:linear-gradient(135deg,var(--sun),var(--sun-light));
+  border-color:var(--sun);color:#fff;text-align:center;
+}
+.page-btn.final-btn .desc{color:#fff;opacity:.92}
+.page-btn.final-btn:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(217,119,6,.35)}
+
+.top-back{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.back-btn{
+  padding:8px 18px;border:2px solid var(--ocean);border-radius:10px;
+  background:#fff;color:var(--ocean);font-weight:700;cursor:pointer;font-size:.92rem;
+}
+.back-btn:hover{background:var(--ocean);color:#fff}
+
+/* 4) الدرس */
+.lesson-head{
+  border-bottom:3px solid var(--sun);
+  padding-bottom:12px;margin-bottom:20px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+}
+.lesson-head h2{color:var(--ocean);font-size:1.45rem}
+.lesson-head .tag{background:var(--leaf);color:#fff;padding:4px 14px;border-radius:20px;font-size:.8rem;font-weight:700}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.side-box{border-radius:14px;padding:18px}
+.side-box.important{background:#fffbeb;border:2px solid var(--sun-light)}
+.side-box.summary{background:#ecfdf5;border:2px solid var(--leaf-light)}
+.side-box .box-title{display:inline-block;font-size:.85rem;font-weight:800;padding:3px 12px;border-radius:8px;margin-bottom:12px}
+.side-box.important .box-title{background:var(--sun);color:#fff}
+.side-box.summary .box-title{background:var(--leaf);color:#fff}
+.side-box h4{color:var(--ocean);margin:12px 0 6px;font-size:1.03rem}
+.side-box ul,.side-box ol{margin-right:20px}
+.side-box li{margin-bottom:7px;font-size:.94rem}
+.side-box p{font-size:.94rem;margin-bottom:8px}
+.term{background:#fff;border-right:4px solid var(--ocean-light);padding:8px 12px;border-radius:8px;font-weight:700;margin:8px 0;color:var(--ocean);font-size:.95rem}
+.example{background:#e0f2fe;border-right:4px solid var(--ocean-light);padding:8px 12px;border-radius:8px;margin:8px 0;font-size:.92rem}
+
+/* الأسئلة التجريبية (4 أسئلة) */
+.practice-box{margin-top:22px;background:#f0f9ff;border:2px dashed var(--ocean-light);border-radius:14px;padding:18px}
+.practice-box h3{color:var(--ocean);font-size:1.12rem;margin-bottom:12px}
+.practice-q{background:#fff;border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:14px}
+.practice-q .pq-title{font-weight:700;color:var(--ocean);margin-bottom:10px}
+.practice-q .pq-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.practice-q .pq-opt{padding:8px 16px;border:2px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:.94rem;transition:all .15s}
+.practice-q .pq-opt:hover{border-color:var(--leaf-light);background:#ecfdf5}
+.practice-q .pq-opt.correct{border-color:var(--success);background:#dcfce7;font-weight:700}
+.practice-q .pq-opt.wrong{border-color:var(--danger);background:#fee2e2}
+.practice-q .pq-feedback{margin-top:8px;font-weight:700;font-size:.92rem}
+.practice-q .pq-feedback.ok{color:var(--success)}
+.practice-q .pq-feedback.no{color:var(--danger)}
+.solution-btn{padding:7px 18px;border:2px solid var(--ocean);border-radius:8px;background:#fff;color:var(--ocean);font-weight:700;cursor:pointer;font-size:.9rem}
+.solution-btn:hover{background:var(--ocean);color:#fff}
+.solution-content{display:none;margin-top:10px;background:#ecfdf5;border-right:4px solid var(--leaf);padding:10px 14px;border-radius:8px;font-size:.92rem}
+.solution-content.show{display:block}
+
+/* 5) الاختبارات */
+.quiz-head{background:linear-gradient(135deg,var(--ocean),var(--leaf));color:#fff;border-radius:14px;padding:18px 22px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.quiz-head h2{font-size:1.22rem}
+.quiz-head .count{background:var(--sun);padding:4px 14px;border-radius:20px;font-size:.85rem;font-weight:700}
+.question{background:#f0f9ff;border-radius:12px;padding:18px;margin-bottom:14px;border:1px solid var(--border)}
+.q-text{font-weight:700;font-size:1.02rem;margin-bottom:14px;display:flex;gap:10px;color:var(--ocean)}
+.q-num{background:var(--ocean);color:#fff;min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.options{display:flex;flex-direction:column;gap:8px}
+.option{padding:10px 14px;border:2px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;text-align:right;font-size:.95rem;transition:all .15s}
+.option:hover{border-color:var(--leaf-light);background:#ecfdf5}
+.option.correct{border-color:var(--success);background:#dcfce7;font-weight:700}
+.option.wrong{border-color:var(--danger);background:#fee2e2}
+.option.disabled{pointer-events:none}
+.actions{text-align:center;margin-top:20px}
+.btn{padding:11px 26px;border:none;border-radius:10px;font-size:.98rem;font-weight:700;cursor:pointer;margin:5px;transition:all .2s}
+.btn-main{background:linear-gradient(135deg,var(--ocean-light),var(--leaf-light));color:#fff}
+.btn-gold{background:var(--sun);color:#fff}
+.btn-outline{background:#fff;border:2px solid var(--ocean);color:var(--ocean)}
+
+.result-box{text-align:center;padding:32px;background:linear-gradient(135deg,#f0f9ff,#ecfdf5);border-radius:16px;border:2px solid var(--leaf-light);margin-bottom:20px}
+.result-box h2{color:var(--ocean);margin-bottom:10px}
+.score{font-size:3rem;font-weight:800;margin:8px 0}
+.score.pass{color:var(--success)}
+.score.fail{color:var(--danger)}
+.result-box p{color:var(--muted)}
+
+.site-footer{background:var(--ocean);color:#e0f2fe;text-align:center;padding:18px 0;font-size:.86rem;border-top:4px solid var(--sun)}
+
+@media(max-width:760px){
+  .hub-grid,.page-list,.split{grid-template-columns:1fr}
+  .site-header h1{font-size:1.55rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <h1>🧬 مراجعة الأحياء 1-2</h1>
+    <p>التعليم الثانوي — نظام المسارات — السنة الثانية</p>
+  </div>
+</header>
+
+<div class="container">
+  <main id="app"></main>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>مراجعة الأحياء 1-2 — نظام المسارات — العام 1448هـ</p>
+  </div>
+</footer>
+
+<script>
+/* ===================== الدروس (فصول الأحياء التسعة + 4 أسئلة تجريبية لكل درس) ===================== */
+const lessons = {
+  lesson1: {
+    title: "الفصل الأول: شوكيات الجلد واللافقاريات الحبلية",
+    tag: "الفصل 1",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>شوكيات الجلد:</strong> لافقاريات بحرية، تمتلك هيكلاً داخلياً من صفائح كلسية وأشواك، وتماثلاً شعاعياً في البالغة.</li>
+        <li><strong>الجهاز الوعائي المائي:</strong> أنابيب مملوءة بماء البحر تعمل كأقدام أنبوبية للحركة والتغذية والتنفس.</li>
+        <li><strong>أمثلة:</strong> نجم البحر، قنفذ البحر، خيار البحر، زنبق البحر.</li>
+        <li><strong>اللافقاريات الحبلية:</strong> تمتلك حبلاً ظهرياً عصبيّاً وأنبوباً عصبيّاً ظهريّاً وشقوقاً بلعومية في مرحلة ما من حياتها.</li>
+        <li><strong>أمثلة:</strong> السهيم (اليوليت) والغلاليات.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>شوكيات الجلد حيوانات بطيئة الحركة تعيش في قاع البحر، تعتمد على الجهاز الوعائي المائي في الحركة والإمساك بالغذاء.</p>
+      <div class="term">الجهاز الوعائي المائي = شبكة أنابيب مملوءة بماء البحر</div>
+      <p>اللافقاريات الحبلية تشبه الحبليات في طور الجنين لكنها لا تمتلك عموداً فقرياً، وهي أقرب اللافقاريات إلى الحبليات.</p>
+      <div class="example"><strong>مثال:</strong> نجم البحر يتغذى على المحار بإخراج معدته عبر الفم.</div>
+    `,
+    practice: [
+      { q:"ما الجهاز الذي يعتمد عليه نجم البحر في الحركة والإمساك بالغذاء؟", options:["الجهاز العصبي","الجهاز الوعائي المائي","الجهاز الهضمي","الجهاز التنفسي"], answer:1, solution:"يعتمد نجم البحر على الجهاز الوعائي المائي المكوّن من أنابيب مملوءة بماء البحر تنتهي بأقدام أنبوبية." },
+      { q:"ما نوع التماثل في شوكيات الجلد البالغة؟", options:["جانبي متماثل","شعاعي متماثل","غير متماثل","عديم التماثل"], answer:1, solution:"البالغة من شوكيات الجلد ذات تماثل شعاعي، بينما اليرقات ذات تماثل جانبي." },
+      { q:"أي مما يلي من اللافقاريات الحبلية؟", options:["نجم البحر","السهيم","قنفذ البحر","خيار البحر"], answer:1, solution:"السهيم (اليوليت) والغلاليات من اللافقاريات الحبلية؛ تمتلك حبلاً ظهرياً عصبيّاً في مرحلة ما." },
+      { q:"الهيكل الداخلي في شوكيات الجلد يتكون من:", options:["غضاريف","صفائح كلسية وأشواك","عظام","كيتين"], answer:1, solution:"الهيكل الداخلي مكوّن من صفائح كلسية ترتبط بها الأشواك." }
+    ]
+  },
+
+  lesson2: {
+    title: "الفصل الثاني: الأسماك والبرمائيات",
+    tag: "الفصل 2",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>الأسماك:</strong> فقاريات مائية تتنفس بالخياشيم، لها زعانف وحراشف، ومتغيرة درجة الحرارة.</li>
+        <li><strong>أنواع الأسماك:</strong> العديمية الفك (اللافكيات)، الغضروفية (كالقرش)، والعظمية.</li>
+        <li><strong>المثانة الهوائية:</strong> عضو يساعد الأسماك العظمية على الطفو والغوص.</li>
+        <li><strong>البرمائيات:</strong> فقاريات تعيش في الماء واليابسة، تتنفس بالجلد والرئات، وجلدها رطب.</li>
+        <li><strong>أمثلة:</strong> الضفادع، السلمندرات، العلاجم.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>الأسماك متغيرة درجة الحرارة (باردة الدم)، وتتنفس بالأخياشيم، ولها قلب من حجرتين.</p>
+      <div class="term">المثانة الهوائية = عضو الطفو في الأسماك العظمية</div>
+      <p>البرمائيات تمر بتحوّل كامل: بيضة ← يرقة مائية (شرغوف) ← بالغة برية.</p>
+      <div class="example"><strong>مثال:</strong> الضفدع البالغ يتنفس بالرئات والجلد الرطب.</div>
+    `,
+    practice: [
+      { q:"أي مما يلي من الأسماك الغضروفية؟", options:["القرش","البلطي","السلمون","الكنعد"], answer:0, solution:"القرش والشفنين من الأسماك الغضروفية التي هيكلها غضروفي." },
+      { q:"ما وظيفة المثانة الهوائية في الأسماك العظمية؟", options:["التنفس","الطفو والغوص","الهضم","التكاثر"], answer:1, solution:"تساعد المثانة الهوائية على ضبط الطفو والتحكم في العمق." },
+      { q:"تتنفس البرمائيات البالغة عن طريق:", options:["الخياشيم فقط","الرئات والجلد الرطب","الحراشف","الزعانف"], answer:1, solution:"البرمائيات البالغة تتنفس بالرئات وجلدها الرطب الذي يقوم بتبادل الغازات." },
+      { q:"مراحل تحوّل الضفدع بالترتيب:", options:["بيضة ← بالغ ← شرغوف","بيضة ← شرغوف ← بالغ","شرغوف ← بيضة ← بالغ","بالغ ← بيضة ← شرغوف"], answer:1, solution:"التحول: بيضة مائية ← شرغوف (يرقة بخياشيم) ← ضفدع بالغ." }
+    ]
+  },
+
+  lesson3: {
+    title: "الفصل الثالث: الزواحف والطيور",
+    tag: "الفصل 3",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>الزواحف:</strong> فقاريات أرضية، جلدها جاف مغطى بالحراشف، تتنفس بالرئات، بيوضة.</li>
+        <li><strong>أمثلة:</strong> السحالي، الثعابين، السلاحف، التماسيح.</li>
+        <li><strong>الطيور:</strong> فقاريات ذات ريش وأجنحة، عظامها مجوفة، ثابتة درجة الحرارة (دافئة الدم).</li>
+        <li><strong>تكيفات الطيور للطيران:</strong> عظام مجوفة، أكياس هوائية، عضلات صدر قوية، ريش خفيف.</li>
+        <li><strong>البيضة الرهلية:</strong> بيضة محاطة بقشرة تحمي الجنين من الجفاف.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>الزواحف متغيرة درجة الحرارة وتعتمد على البيئة لتنظيم حرارتها.</p>
+      <div class="term">البيضة الرهلية = بيضة بقشرة تمنع جفاف الجنين</div>
+      <p>الطيور ثابتة درجة الحرارة، وتمتلك تكيفات خاصة للطيران، والريش يعزلها حرارياً.</p>
+      <div class="example"><strong>مثال:</strong> عظام الطائر مجوفة لتخفيف الوزن أثناء الطيران.</div>
+    `,
+    practice: [
+      { q:"ما نوع البيضة التي تضعها الزواحف والطيور؟", options:["بيضة رهلية بقشرة","بيضة جيلاتينية","بيضة عديمة القشرة","بيضة مائية"], answer:0, solution:"تضع الزواحف والطيور بيضة رهلية محاطة بقشرة تحمي الجنين من الجفاف." },
+      { q:"أي تكيف يساعد الطيور على الطيران؟", options:["عظام ثقيلة","عظام مجوفة وأكياس هوائية","جلد رطب","خياشيم"], answer:1, solution:"العظام المجوفة والأكياس الهوائية تقلل الوزن وتزيد كفاءة التنفس." },
+      { q:"درجة حرارة الطيور:", options:["متغيرة","ثابتة (دافئة الدم)","تعتمد على الماء","لا تنظمها"], answer:1, solution:"الطيور ثابتة درجة الحرارة، تحافظ على حرارة جسمها باستقلالية عن البيئة." },
+      { q:"جلد الزواحف:", options:["رطب وأملس","جاف مغطى بالحراشف","مغطى بالريش","مغطى بالوبر"], answer:1, solution:"جلد الزواحف جاف ومغطى بحراشف قرنية تقلل فقدان الماء." }
+    ]
+  },
+
+  lesson4: {
+    title: "الفصل الرابع: الثدييات",
+    tag: "الفصل 4",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>الثدييات:</strong> فقاريات ثابتة درجة الحرارة، يغطي أجسامها الشعر، ترضع صغارها.</li>
+        <li><strong>الغدد اللبنية:</strong> غدد تفرز الحليب لتغذية الصغار.</li>
+        <li><strong>الحجاب الحاجز:</strong> عضلة تفصل التجويف الصدري عن البطني وتساعد في التنفس.</li>
+        <li><strong>أنواع الثدييات:</strong> وحيدة المسلك (الخلد المائي)، الكيسية (الكنغر)، المشيمية (معظم الثدييات).</li>
+        <li><strong>أسنان متخصصة:</strong> قواطع، أنياب، أضراس حسب نوع الغذاء.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>الثدييات تتميز بالشعر والغدد اللبنية والقلب الرباعي الحجرات وثبات درجة الحرارة.</p>
+      <div class="term">الثدييات المشيمية = الأكثر انتشاراً (فيها المشيمة لتغذية الجنين)</div>
+      <p>تتنوع الثدييات في بيئاتها: برية، بحرية (الحيتان)، طائرة (الخفافيش).</p>
+      <div class="example"><strong>مثال:</strong> الكنغر من الثدييات الكيسية التي يكتمل نمو صغيرها في الكيس.</div>
+    `,
+    practice: [
+      { q:"أي مما يلي من خصائص الثدييات؟", options:["الريش","الغدد اللبنية والشعر","الحراشف","الخياشيم"], answer:1, solution:"الثدييات تتميز بالشعر والغدد اللبنية التي تفرز الحليب لإرضاع الصغار." },
+      { q:"الكنغر يصنف ضمن الثدييات:", options:["وحيدة المسلك","الكيسية","المشيمية","البحرية"], answer:1, solution:"الكنغر من الثدييات الكيسية؛ يكتمل نمو الصغير داخل الكيس." },
+      { q:"ما وظيفة الحجاب الحاجز؟", options:["الهضم","المساعدة في التنفس","الدوران","الإخراج"], answer:1, solution:"الحجاب الحاجز عضلة تفصل التجويفين الصدري والبطنى وتساعد في عملية الشهيق والزفير." },
+      { q:"الثدييات التي تضع بيضاً هي:", options:["المشيمية","الكيسية","وحيدة المسلك","البحرية"], answer:2, solution:"وحيدة المسلك مثل خلد الماء تضع البيض ثم ترضع صغارها." }
+    ]
+  },
+
+  lesson5: {
+    title: "الفصل الخامس: مقدمة في النباتات",
+    tag: "الفصل 5",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>النباتات:</strong> كائنات ذاتية التغذية تقوم بالبناء الضوئي، جدران خلاياها سليلوزية.</li>
+        <li><strong>النباتات اللابذرية:</strong> تتكاثر بالأبواغ مثل الحزازيات والسرخسيات.</li>
+        <li><strong>النباتات الوعائية:</strong> تحتوي أوعية ناقلة (خشب ولحاء) لنقل الماء والغذاء.</li>
+        <li><strong>النباتات البذرية:</strong> تتكاثر بالبذور وتنقسم إلى معرّاة البذور ومغطاة البذور.</li>
+        <li><strong>الأوعية الناقلة:</strong> الخشب ينقل الماء والأملاح، واللحاء ينقل الغذاء الجاهز.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>تطور النباتات انتقل من المائية إلى اليابسة عبر تكيفات: الأنسجة الوعائية، البذور، والأزهار.</p>
+      <div class="term">الخشب = نقل الماء | اللحاء = نقل الغذاء</div>
+      <p>النباتات الوعائية اللابذرية تشمل السرخسيات التي تتكاثر بالأبواغ.</p>
+      <div class="example"><strong>مثال:</strong> الصنوبر من معرّاة البذور، والتفاح من مغطاة البذور.</div>
+    `,
+    practice: [
+      { q:"ما النسيج الذي ينقل الماء في النباتات الوعائية؟", options:["اللحاء","الخشب","البشرة","الكامبيوم"], answer:1, solution:"الخشب نسيج وعائي ينقل الماء والأملاح المعدنية من الجذور إلى الأوراق." },
+      { q:"النباتات التي تتكاثر بالأبواغ هي:", options:["معرّاة البذور","مغطاة البذور","اللابذرية","الوعائية البذرية"], answer:2, solution:"النباتات اللابذرية مثل الحزازيات والسرخسيات تتكاثر بالأبواغ." },
+      { q:"أي مما يلي من النباتات معرّاة البذور؟", options:["التفاح","الصنوبر","القمح","الورد"], answer:1, solution:"الصنوبر من معرّاة البذور؛ بذوره غير محاطة بثمرة." },
+      { q:"اللحاء مسؤول عن نقل:", options:["الماء","الأملاح","الغذاء الجاهز","الأكسجين"], answer:2, solution:"اللحاء ينقل الغذاء الجاهز (السكريات) من الأوراق إلى أجزاء النبات." }
+    ]
+  },
+
+  lesson6: {
+    title: "الفصل السادس: استجابات النباتات وهرموناتها",
+    tag: "الفصل 6",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>الانتحاء:</strong> استجابة نمو النبات لاتجاه مؤثر (ضوء، جاذبية، ماء).</li>
+        <li><strong>الانتحاء الضوئي:</strong> نمو النبات نحو الضوء (موجب) أو بعيداً عنه (سالب).</li>
+        <li><strong>هرمون الأوكسين:</strong> ينظم استطالة الخلايا والانتحاء الضوئي.</li>
+        <li><strong>الجبريلينات:</strong> تشجع الإنبات واستطالة الساق.</li>
+        <li><strong>الإيثيلين:</strong> ينظم نضج الثمار وسقوط الأوراق.</li>
+        <li><strong>حمض الأبسيسيك:</strong> يثبط النمو ويغلق الثغور عند الجفاف.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>النباتات تستجيب للمؤثرات البيئية بالانتحاء والحركة، وتنظم ذلك بهرمونات.</p>
+      <div class="term">أوكسين: النمو والانتحاء | جبريلين: الإنبات | إيثيلين: النضج | أبسيسيك: الإجهاد</div>
+      <div class="example"><strong>مثال:</strong> ساق النبات تنحني نحو الضوء بسبب توزيع الأوكسين في الجانب المظلل.</div>
+    `,
+    practice: [
+      { q:"الهرمون المسؤول عن الانتحاء الضوئي في النبات:", options:["الإيثيلين","الأوكسين","الأبسيسيك","الجبريلين"], answer:1, solution:"الأوكسين يتوزع بشكل غير متساوٍ فينمو الجانب المظلل أكثر فتتجه الساق نحو الضوء." },
+      { q:"أي هرمون يشجع نضج الثمار؟", options:["الأوكسين","الجبريلين","الإيثيلين","حمض الأبسيسيك"], answer:2, solution:"الإيثيلين غاز ينظم نضج الثمار وسقوط الأوراق." },
+      { q:"الهرمون الذي يغلق الثغور عند الجفاف:", options:["الأوكسين","حمض الأبسيسيك","الجبريلين","الإيثيلين"], answer:1, solution:"حمض الأبسيسيك يثبط النمو ويغلق الثغور لتقليل فقدان الماء." },
+      { q:"نمو الساق نحو الضوء يسمى:", options:["انتحاء ضوئي موجب","انتحاء ضوئي سالب","انتحاء أرضي","انتحاء مائي"], answer:0, solution:"الساق تنمو نحو الضوء (انتحاء ضوئي موجب)، بينما الجذر ينمو بعيداً عنه." }
+    ]
+  },
+
+  lesson7: {
+    title: "الفصل السابع: تكاثر النباتات",
+    tag: "الفصل 7",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>التكاثر اللاجنسي:</strong> إنتاج نبات جديد من جزء من النبات الأم (الخضري).</li>
+        <li><strong>التكاثر الجنسي:</strong> اندماج الأمشاج الذكرية والأنثوية، ويحدث في الأزهار.</li>
+        <li><strong>أجزاء الزهرة:</strong> الكأس، التويج، الأسدية (ذكرية)، الكرابل (أنثوية).</li>
+        <li><strong>التلقيح:</strong> انتقال حبوب اللقاح من المتك إلى الميسم (ذاتي أو خلطي).</li>
+        <li><strong>الإخصاب المزدوج:</strong> في مغطاة البذور ينتج جنيناً ونسيجاً غذائياً (سويداء).</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>التكاثر الجنسي يزيد التنوع الوراثي عبر التلقيح والإخصاب، بينما اللاجنسي ينتج نسخاً مطابقة للأم.</p>
+      <div class="term">المتك = عضو ذكرى يحمل حبوب اللقاح | الميسم = عضو أنثوي يستقبلها</div>
+      <div class="example"><strong>مثال:</strong> النحل يساعد في التلقيح الخلطي بين الأزهار.</div>
+    `,
+    practice: [
+      { q:"العضو الذكري في الزهرة هو:", options:["الكرابل","السداة","الميسم","التويج"], answer:1, solution:"السداة تتكون من المتك والخيط وهي العضو الذكري في الزهرة." },
+      { q:"انتقال حبوب اللقاح من المتك إلى الميسم يسمى:", options:["الإخصاب","التلقيح","الإنبات","النمو"], answer:1, solution:"التلقيح هو انتقال حبوب اللقاح، ثم يتبعه الإخصاب." },
+      { q:"التكاثر اللاجنسي في النباتات ينتج:", options:["نباتات متنوعة وراثياً","نسخاً مطابقة للأم","بذوراً فقط","أبواغاً فقط"], answer:1, solution:"التكاثر اللاجنسي الخضري يعطي نباتات مطابقة وراثياً للنبات الأم." },
+      { q:"في مغطاة البذور ينتج الإخصاب المزدوج:", options:["جنيناً فقط","سويداء فقط","جنيناً ونسيجاً غذائياً","بذرة بدون جنين"], answer:2, solution:"الإخصاب المزدوج ينتج جنيناً ونسيجاً غذائياً (السويداء) في مغطاة البذور." }
+    ]
+  },
+
+  lesson8: {
+    title: "الفصل الثامن: تنوع النباتات وتكيفاتها",
+    tag: "الفصل 8",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>الأنسجة النباتية:</strong> إنشائية (تنمو وتنقسم)، أساسية، وعائية، وواقية.</li>
+        <li><strong>الجذور:</strong> تمتص الماء والأملاح وتثبت النبات (وتدية، ليفية، هوائية).</li>
+        <li><strong>الساق:</strong> تدعم النبات وتنقل الماء والغذاء.</li>
+        <li><strong>الأوراق:</strong> موقع البناء الضوئي والنتح.</li>
+        <li><strong>تكيفات نباتات البيئات الجافة:</strong> ثغور مغلقة، أشواك، طبقات شمعية.</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>تنوع النباتات يرتبط بتكيفاتها مع بيئاتها: الصحراوية، المائية، الاستوائية.</p>
+      <div class="term">النتح = فقدان بخار الماء من الأوراق عبر الثغور</div>
+      <div class="example"><strong>مثال:</strong> الصبار حوّل أوراقه إلى أشواك لتقليل فقدان الماء.</div>
+    `,
+    practice: [
+      { q:"النسيج المسؤول عن نمو النبات وانقسام خلاياه:", options:["الإنشائي","الأساسي","الواقي","الوعائي"], answer:0, solution:"الأنسجة الإنشائية (المرستيمية) تنقسم وتنمو لتكوين أنسجة جديدة." },
+      { q:"فقدان الماء على شكل بخار من الأوراق يسمى:", options:["البناء الضوئي","النتح","التنفس","الامتصاص"], answer:1, solution:"النتح هو خروج بخار الماء عبر الثغور في الأوراق." },
+      { q:"من تكيفات نباتات البيئة الصحراوية:", options:["أوراق عريضة كثيرة","تحويل الأوراق إلى أشواك","جذور سطحية قصيرة","ثغور دائمة الفتح"], answer:1, solution:"الأشواك تقلل مساحة النتح، والجذور العميقة تصل إلى الماء." },
+      { q:"الجذور الوتدية تتميز بأنها:", options:["سطحية منتشرة","عميقة قوية تخترق التربة","هوائية فقط","غير ممتصة"], answer:1, solution:"الجذور الوتدية عميقة وتثبت النبات بقوة وتصل إلى الماء البعيد." }
+    ]
+  },
+
+  lesson9: {
+    title: "الفصل التاسع: الطاقة الخلوية (البناء الضوئي والتنفس الخلوي)",
+    tag: "الفصل 9",
+    important: `
+      <h4>🔑 أهم المفاهيم</h4>
+      <ul>
+        <li><strong>البناء الضوئي:</strong> تحويل الطاقة الضوئية إلى طاقة كيميائية في البلاستيدات الخضراء.</li>
+        <li><strong>معادلة البناء الضوئي:</strong> 6CO₂ + 6H₂O + ضوء ← C₆H₁₂O₆ + 6O₂</li>
+        <li><strong>التنفس الخلوي:</strong> تحليل الجلوكوز لإنتاج ATP في الميتوكوندريا.</li>
+        <li><strong>التنفس الهوائي:</strong> يحتاج أكسجيناً وينتج 36-38 ATP.</li>
+        <li><strong>التنفس اللاهوائي (التخمر):</strong> لا يحتاج أكسجيناً وينتج ATP قليلاً (2 ATP).</li>
+      </ul>
+    `,
+    summary: `
+      <h4>📝 ملخص سريع</h4>
+      <p>البناء الضوئي يخزن الطاقة في الجلوكوز، والتنفس الخلوي يحررها على شكل ATP.</p>
+      <div class="term">البناء الضوئي: CO₂ + H₂O + ضوء ← جلوكوز + O₂</div>
+      <div class="example"><strong>مثال:</strong> التنفس الهوائي في الميتوكوندريا ينتج 36-38 ATP لكل جزيء جلوكوز.</div>
+    `,
+    practice: [
+      { q:"أين تحدث عملية البناء الضوئي في الخلية النباتية؟", options:["الميتوكوندريا","البلاستيدات الخضراء","النواة","الرايبوسومات"], answer:1, solution:"البلاستيدات الخضراء تحتوي الكلوروفيل الذي يمتص الطاقة الضوئية." },
+      { q:"أين يحدث التنفس الخلوي الهوائي؟", options:["البلاستيدات","الميتوكوندريا","الفجوة","الجدار الخلوي"], answer:1, solution:"الميتوكوندريا عضيات التنفس الخلوي وإنتاج ATP." },
+      { q:"ناتج التنفس اللاهوائي في العضلات:", options:["جلوكوز","حمض لاكتيك","أكسجين","كلوروفيل"], answer:1, solution:"عند نقص الأكسجين يتحول البيروفات إلى حمض لاكتيك مع إنتاج ATP قليل." },
+      { q:"معادلة البناء الضوئي تنتج:", options:["جلوكوز وأكسجين","ماء وثاني أكسيد الكربون","ATP فقط","حمض لاكتيك"], answer:0, solution:"البناء الضوئي يستهلك CO₂ والماء والضوء وينتج الجلوكوز والأكسجين." }
+    ]
+  }
+};
+
+/* ===================== بنك الأسئلة لكل فصل (20 سؤال) ===================== */
+const chapterBank = {
+  ch1: [
+    { q:"الجهاز الوعائي المائي يوجد في:", options:["الأسماك","شوكيات الجلد","الحشرات","الطيور"], answer:1 },
+    { q:"تماثل شوكيات الجلد البالغة:", options:["جانبي","شعاعي","غير متماثل","ثنائي"], answer:1 },
+    { q:"الهيكل الداخلي لشوكيات الجلد:", options:["غضروفي","كلسي","عظمي","كيتيني"], answer:1 },
+    { q:"نجم البحر يتغذى على:", options:["الأعشاب","المحار","الأسماك","الحشرات"], answer:1 },
+    { q:"السهيم يصنف ضمن:", options:["شوكيات الجلد","اللافقاريات الحبلية","الرخويات","المفصليات"], answer:1 },
+    { q:"الحبل الظهري العصبي يوجد في:", options:["شوكيات الجلد","اللافقاريات الحبلية","الرخويات","الديدان"], answer:1 },
+    { q:"قنفذ البحر من:", options:["الأسماك","شوكيات الجلد","البرمائيات","الحشرات"], answer:1 },
+    { q:"الأقدام الأنبوبية تساعد في:", options:["التنفس فقط","الحركة والإمساك بالغذاء","التكاثر","الهضم"], answer:1 },
+    { q:"اليرقات في شوكيات الجلد ذات تماثل:", options:["شعاعي","جانبي","غير متماثل","عديم"], answer:1 },
+    { q:"الغلاليات من:", options:["الفقاريات","اللافقاريات الحبلية","شوكيات الجلد","المفصليات"], answer:1 },
+    { q:"جلد شوكيات الجلد:", options:["جاف","رطب وأملس","مغطى بالريش","مغطى بالوبر"], answer:1 },
+    { q:"الزنبق البحري من:", options:["شوكيات الجلد","الرخويات","الأسماك","الحشرات"], answer:0 },
+    { q:"شقوق بلعومية توجد في:", options:["اللافقاريات الحبلية","شوكيات الجلد","المفصليات","الديدان"], answer:0 },
+    { q:"شوكيات الجلد تعيش في:", options:["الصحراء","البحر","الغابات","الجبال"], answer:1 },
+    { q:"الجهاز الوعائي المائي مملوء بـ:", options:["الدم","ماء البحر","الهواء","اللمف"], answer:1 },
+    { q:"من أمثلة شوكيات الجلد:", options:["خيار البحر","السلمندر","الضفدع","الحمام"], answer:0 },
+    { q:"اليرقات في شوكيات الجلد تكون:", options:["متناظرة جانبياً","متناظرة شعاعياً","غير متماثلة","عديمة"], answer:0 },
+    { q:"الحبل الظهري العصبي في اللافقاريات الحبلية:", options:["دائم","موجود في مرحلة ما من الحياة","غير موجود","يظهر في البالغ فقط"], answer:1 },
+    { q:"المحار يتغذى عليه:", options:["نجم البحر","الضفدع","السلمندر","الحمام"], answer:0 },
+    { q:"الهيكل الداخلي لشوكيات الجلد يفرز بواسطة:", options:["البشرة","الجلد","الطبقة الوسطى","الجهاز الهضمي"], answer:1 }
+  ],
+  ch2: [
+    { q:"تتنفس الأسماك بواسطة:", options:["الرئات","الخياشيم","الجلد","القصبة"], answer:1 },
+    { q:"المثانة الهوائية توجد في:", options:["الأسماك الغضروفية","الأسماك العظمية","اللافكيات","البرمائيات"], answer:1 },
+    { q:"القرش من الأسماك:", options:["العظمية","الغضروفية","اللافكية","البرمائية"], answer:1 },
+    { q:"عدد حجرات قلب الأسماك:", options:["1","2","3","4"], answer:1 },
+    { q:"جلد البرمائيات:", options:["جاف مغطى بالحراشف","رطب وأملس","مغطى بالريش","مغطى بالوبر"], answer:1 },
+    { q:"تتنفس البرمائيات البالغة بواسطة:", options:["الخياشيم فقط","الرئات والجلد","الزعانف","الحراشف"], answer:1 },
+    { q:"مرحلة الشرغوف في الضفدع:", options:["برية","مائية بخياشيم","طائرة","زاحفة"], answer:1 },
+    { q:"الأسماك متغيرة درجة الحرارة أي:", options:["دافئة الدم","باردة الدم","ثابتة","لا تنظم"], answer:1 },
+    { q:"السلمندر من:", options:["الأسماك","البرمائيات","الزواحف","الثدييات"], answer:1 },
+    { q:"الزعانف في الأسماك تساعد على:", options:["التنفس","الحركة والتوازن","الهضم","التكاثر"], answer:1 },
+    { q:"الحراشف تغطي جسم:", options:["الأسماك","البرمائيات","الثدييات","الطيور"], answer:0 },
+    { q:"أي مما يلي من الأسماك العظمية؟", options:["القرش","البلطي","الشفنين","الورنك"], answer:1 },
+    { q:"البرمائيات تعيش في:", options:["الماء فقط","اليابسة فقط","الماء واليابسة","الصحراء فقط"], answer:2 },
+    { q:"التحول في البرمائيات يشمل:", options:["مرحلتين","ثلاث مراحل","أربع مراحل","لا تحول"], answer:1 },
+    { q:"الأسماك اللافكية مثل:", options:["القرش","الجلكي","البلطي","الكنعد"], answer:1 },
+    { q:"الخياشيم وظيفتها:", options:["الهضم","تبادل الغازات","التكاثر","الإخراج"], answer:1 },
+    { q:"جلد البرمائيات يساعد في:", options:["التنفس","التغذية","الحركة","السمع"], answer:0 },
+    { q:"الأسماك تتكاثر بواسطة:", options:["بيض","بذور","أبواغ","تبرعم"], answer:0 },
+    { q:"أي مما يلي ليس من البرمائيات؟", options:["الضفدع","السلمندر","العلجوم","التمساح"], answer:3 },
+    { q:"الشرغوف يتنفس بواسطة:", options:["الرئات","الخياشيم","الجلد","القصبة"], answer:1 }
+  ],
+  ch3: [
+    { q:"جلد الزواحف:", options:["رطب","جاف مغطى بالحراشف","مغطى بالريش","مغطى بالوبر"], answer:1 },
+    { q:"البيضة التي تضعها الزواحف:", options:["رهلية بقشرة","جيلانينية","عديمة القشرة","مائية"], answer:0 },
+    { q:"الطيور ثابتة درجة الحرارة أي:", options:["باردة الدم","دافئة الدم","متغيرة","لا تنظم"], answer:1 },
+    { q:"من تكيفات الطيور للطيران:", options:["عظام ثقيلة","عظام مجوفة وأكياس هوائية","جلد رطب","خياشيم"], answer:1 },
+    { q:"التمساح من:", options:["البرمائيات","الزواحف","الثدييات","الطيور"], answer:1 },
+    { q:"الريش في الطيور وظيفته:", options:["الطيران والعزل","التنفس","الهضم","الإخراج"], answer:0 },
+    { q:"السلاحف من:", options:["البرمائيات","الزواحف","الأسماك","الثدييات"], answer:1 },
+    { q:"الزواحف تتنفس بواسطة:", options:["الخياشيم","الرئات","الجلد","القصبة"], answer:1 },
+    { q:"أي مما يلي من الطيور:", options:["الحمام","السحلية","الضفدع","التمساح"], answer:0 },
+    { q:"الزواحف متغيرة درجة الحرارة أي:", options:["دافئة الدم","باردة الدم","ثابتة","لا تنظم"], answer:1 },
+    { q:"أكياس الطيور الهوائية تساعد في:", options:["الهضم","التنفس وتخفيف الوزن","التكاثر","السمع"], answer:1 },
+    { q:"الثعابين من:", options:["البرمائيات","الزواحف","الأسماك","الثدييات"], answer:1 },
+    { q:"البيضة الرهلية تحمي الجنين من:", options:["الضوء","الجفاف","الصوت","الحركة"], answer:1 },
+    { q:"عضلات صدر الطيور:", options:["ضعيفة","قوية للطيران","غير موجودة","صغيرة"], answer:1 },
+    { q:"الزواحف والطيور تتكاثر بواسطة:", options:["بيض","بذور","أبواغ","تبرعم"], answer:0 },
+    { q:"السحالي من:", options:["البرمائيات","الزواحف","الأسماك","الثدييات"], answer:1 },
+    { q:"الريش يعزل الطائر:", options:["حراريّاً","كهربائياً","كيميائياً","صوتياً"], answer:0 },
+    { q:"جلد الطيور مغطى بـ:", options:["الحراشف","الريش","الشعر","الوبر"], answer:1 },
+    { q:"الطيور تتكاثر بواسطة:", options:["البيض","الولادة","التبرعم","الانشطار"], answer:0 },
+    { q:"البيضة الرهلية توجد في:", options:["الزواحف والطيور","الأسماك فقط","البرمائيات فقط","الثدييات"], answer:0 }
+  ],
+  ch4: [
+    { q:"من خصائص الثدييات:", options:["الريش","الشعر والغدد اللبنية","الحراشف","الخياشيم"], answer:1 },
+    { q:"الكنغر من الثدييات:", options:["وحيدة المسلك","الكيسية","المشيمية","البحرية"], answer:1 },
+    { q:"خلد الماء من الثدييات:", options:["وحيدة المسلك","الكيسية","المشيمية","الطائرة"], answer:0 },
+    { q:"الحجاب الحاجز يساعد في:", options:["الهضم","التنفس","الدوران","الإخراج"], answer:1 },
+    { q:"الثدييات ثابتة درجة الحرارة أي:", options:["باردة الدم","دافئة الدم","متغيرة","لا تنظم"], answer:1 },
+    { q:"الخفاش من الثدييات:", options:["الطائرة","البحرية","الكيسية","وحيدة المسلك"], answer:0 },
+    { q:"الحوت من الثدييات:", options:["البحرية","الطائرة","الكيسية","وحيدة المسلك"], answer:0 },
+    { q:"الغدد اللبنية وظيفتها:", options:["إفراز الحليب","الهضم","التنفس","الإخراج"], answer:0 },
+    { q:"عدد حجرات قلب الثدييات:", options:["2","3","4","1"], answer:2 },
+    { q:"أسنان الثدييات:", options:["متخصصة حسب الغذاء","غير متخصصة","لا أسنان","كلها قواطع"], answer:0 },
+    { q:"الأسد من الثدييات:", options:["المشيمية","الكيسية","وحيدة المسلك","البحرية"], answer:0 },
+    { q:"الثدييات التي تضع البيض:", options:["المشيمية","الكيسية","وحيدة المسلك","البحرية"], answer:2 },
+    { q:"جلد الثدييات مغطى بـ:", options:["الشعر","الريش","الحراشف","الوبر"], answer:0 },
+    { q:"صغار الثدييات تتغذى على:", options:["الحليب","الأعشاب","الحشرات","البذور"], answer:0 },
+    { q:"المشيمة وظيفتها:", options:["تغذية الجنين","الهضم","التنفس","الإخراج"], answer:0 },
+    { q:"الثدييات الكيسية مثل:", options:["الكوالا","الحوت","الخفاش","الأسد"], answer:0 },
+    { q:"الثدييات المشيمية تشمل:", options:["معظم الثدييات","القليل فقط","الطيور","الزواحف"], answer:0 },
+    { q:"أي مما يلي ليس من الثدييات؟", options:["الخفاش","الحوت","التمساح","الأسد"], answer:2 },
+    { q:"الثدييات البحرية تتنفس بواسطة:", options:["الخياشيم","الرئات","الجلد","القصبة"], answer:1 },
+    { q:"قلب الثدييات:", options:["ثنائي الحجرات","ثلاثي","رباعي","أحادي"], answer:2 }
+  ],
+  ch5: [
+    { q:"النباتات ذاتية التغذية تقوم بـ:", options:["البناء الضوئي","التنفس فقط","الافتراس","التطفل"], answer:0 },
+    { q:"جدران الخلايا النباتية تحتوي:", options:["الكيتين","السليلوز","البروتين","الدهون"], answer:1 },
+    { q:"النسيج الذي ينقل الماء:", options:["اللحاء","الخشب","البشرة","الكامبيوم"], answer:1 },
+    { q:"النسيج الذي ينقل الغذاء:", options:["الخشب","اللحاء","البشرة","الكامبيوم"], answer:1 },
+    { q:"النباتات التي تتكاثر بالأبواغ:", options:["البذرية","اللابذرية","الوعائية","الزهرية"], answer:1 },
+    { q:"الحزازيات من النباتات:", options:["الوعائية البذرية","اللابذرية","معرّاة البذور","مغطاة البذور"], answer:1 },
+    { q:"السرخسيات من النباتات:", options:["اللابذرية","البذرية","الزهرية","المعرّاة"], answer:0 },
+    { q:"الصنوبر من النباتات:", options:["مغطاة البذور","معرّاة البذور","اللابذرية","الوعائية اللابذرية"], answer:1 },
+    { q:"التفاح من النباتات:", options:["معرّاة البذور","مغطاة البذور","اللابذرية","السرخسية"], answer:1 },
+    { q:"النباتات الوعائية تشمل:", options:["الحزازيات فقط","السرخسيات والبذريات","الطحالب","الفطريات"], answer:1 },
+    { q:"الأبواغ تنتجها:", options:["النباتات اللابذرية","معرّاة البذور","مغطاة البذور","الزهرية"], answer:0 },
+    { q:"الخشب ينقل:", options:["الماء والأملاح","الغذاء","الأكسجين","الهرمونات"], answer:0 },
+    { q:"اللحاء ينقل:", options:["الماء","الغذاء الجاهز","الأملاح","الأكسجين"], answer:1 },
+    { q:"البذرة تحمي:", options:["الجنين","الزهرة","الورقة","الجذر"], answer:0 },
+    { q:"أي مما يلي ليس نباتاً وعائياً؟", options:["السرخس","الحزاز","الصنوبر","التفاح"], answer:1 },
+    { q:"النباتات الوعائية اللابذرية مثل:", options:["السرخس","الصنوبر","التفاح","الحزاز"], answer:0 },
+    { q:"النباتات البذرية تنقسم إلى:", options:["معرّاة ومغطاة البذور","حزازيات وسرخسيات","مائية وبرية","زهرية ولا زهرية"], answer:0 },
+    { q:"الزهرة توجد في:", options:["معرّاة البذور","مغطاة البذور","السرخسيات","الحزازيات"], answer:1 },
+    { q:"البذور تنمو داخل:", options:["الورقة","الثمرة في مغطاة البذور","الجذر","الساق"], answer:1 },
+    { q:"أي مما يلي من النباتات اللابذرية؟", options:["الطحالب","الحزازيات","الصنوبر","التفاح"], answer:1 }
+  ],
+  ch6: [
+    { q:"الهرمون المسؤول عن الانتحاء الضوئي:", options:["الأوكسين","الإيثيلين","الأبسيسيك","الجبريلين"], answer:0 },
+    { q:"هرمون نضج الثمار:", options:["الأوكسين","الإيثيلين","الجبريلين","الأبسيسيك"], answer:1 },
+    { q:"الهرمون الذي يغلق الثغور عند الجفاف:", options:["الأوكسين","حمض الأبسيسيك","الجبريلين","الإيثيلين"], answer:1 },
+    { q:"الجبريلينات تشجع:", options:["الإنبات","النضج","الذبول","السقوط"], answer:0 },
+    { q:"نمو الساق نحو الضوء:", options:["انتحاء ضوئي موجب","انتحاء ضوئي سالب","انتحاء أرضي","انتحاء مائي"], answer:0 },
+    { q:"نمو الجذر بعيداً عن الضوء:", options:["انتحاء ضوئي موجب","انتحاء ضوئي سالب","انتحاء أرضي","انتحاء مائي"], answer:1 },
+    { q:"الانتحاء الأرضي في الجذر:", options:["موجب نحو الجاذبية","سالب","لا يحدث","عشوائي"], answer:0 },
+    { q:"هرمون الإيثيلين ينظم:", options:["سقوط الأوراق","الإنبات","الانتحاء الضوئي","امتصاص الماء"], answer:0 },
+    { q:"الأوكسين ينتج في:", options:["القمم النامية","الجذور فقط","الأوراق فقط","الأزهار فقط"], answer:0 },
+    { q:"حمض الأبسيسيك يثبط:", options:["النمو","الإنبات فقط","النتح","البناء الضوئي"], answer:0 },
+    { q:"الانتحاء هو:", options:["استجابة نمو النبات للمؤثر","حركة سريعة","تغير لون","سقوط ورقة"], answer:0 },
+    { q:"الجبريلين يزيد:", options:["استطالة الساق","نضج الثمار","سقوط الأوراق","إغلاق الثغور"], answer:0 },
+    { q:"الإيثيلين غاز:", options:["ينظم النضج","يثبط النمو","يشجع الإنبات","ينقل الماء"], answer:0 },
+    { q:"نبات يتجه نحو الضوء:", options:["انتحاء ضوئي موجب","سالب","أرضي","مائي"], answer:0 },
+    { q:"الهرمونات النباتية:", options:["مواد كيميائية تنظم النمو","أصباغ","أنزجة هضمية","أملاح"], answer:0 },
+    { q:"أي هرمون يثبط النمو في الظروف القاسية؟", options:["الأوكسين","الجبريلين","حمض الأبسيسيك","الإيثيلين"], answer:2 },
+    { q:"الساق تنمو نحو الضوء بسبب:", options:["توزيع الأوكسين","توزيع الماء","الجبريلين","الإيثيلين"], answer:0 },
+    { q:"حركة النبات نحو الماء تسمى:", options:["انتحاء مائي","انتحاء ضوئي","انتحاء أرضي","انتحاء لمسي"], answer:0 },
+    { q:"نبات المحب للظل:", options:["ينمو في الضوء القليل","ينمو في الضوء الشديد فقط","لا ينمو","ينمو في الماء"], answer:0 },
+    { q:"الإيثيلين يساعد في:", options:["نضج الثمار","تكوين البذور","امتصاص الماء","البناء الضوئي"], answer:0 }
+  ],
+  ch7: [
+    { q:"العضو الذكري في الزهرة:", options:["السداة","الكرابل","الميسم","التويج"], answer:0 },
+    { q:"العضو الأنثوي في الزهرة:", options:["الكرابل","السداة","المتك","الخيط"], answer:0 },
+    { q:"انتقال حبوب اللقاح من المتك إلى الميسم:", options:["التلقيح","الإخصاب","الإنبات","النمو"], answer:0 },
+    { q:"التكاثر اللاجنسي ينتج:", options:["نسخاً مطابقة للأم","تنوعاً وراثياً","بذوراً فقط","أبواغاً فقط"], answer:0 },
+    { q:"التكاثر الجنسي يعتمد على:", options:["اندماج الأمشاج","التبرعم","الانشطار","الأبواغ"], answer:0 },
+    { q:"التلقيح الذاتي يحدث في:", options:["نفس الزهرة","زهرتين مختلفتين","نباتين مختلفين","البذرة"], answer:0 },
+    { q:"التلقيح الخلطي يتم بواسطة:", options:["الرياح والحشرات","الماء فقط","التربة","الضوء"], answer:0 },
+    { q:"الإخصاب المزدوج ينتج:", options:["جنيناً وسويداء","جنيناً فقط","سويداء فقط","بذرة بلا جنين"], answer:0 },
+    { q:"الكرابل يتكون من:", options:["الميسم والقلم والمبيض","المتك والخيط","الكأس والتويج","البذرة والثمرة"], answer:0 },
+    { q:"السداة تتكون من:", options:["المتك والخيط","الميسم والقلم","المبيض","الكأس"], answer:0 },
+    { q:"البويضة توجد في:", options:["المبيض","المتك","الميسم","التويج"], answer:0 },
+    { q:"أجزاء الزهرة:", options:["الكأس والتويج والأسدية والكرابل","الجذر والساق والورقة","البذرة والثمرة","الخشب واللحاء"], answer:0 },
+    { q:"التلقيح الخلطي يزيد:", options:["التنوع الوراثي","التكرار المطابق","الأمراض","الجفاف"], answer:0 },
+    { q:"الثمرة تنشأ من:", options:["المبيض","المتك","الميسم","الكأس"], answer:0 },
+    { q:"البذرة تنشأ من:", options:["البويضة المخصبة","المتك","الميسم","الخيط"], answer:0 },
+    { q:"النباتات التي تتكاثر خضرياً:", options:["تنتج نباتات مطابقة","تنتج نباتات مختلفة","لا تتكاثر","تموت"], answer:0 },
+    { q:"التلقيح المائي يحدث في:", options:["النباتات المائية","الصحراوية","السرخسيات","الحزازيات"], answer:0 },
+    { q:"الإنبات يحتاج:", options:["ماء وضوء وحرارة مناسبة","ضوء فقط","ماء فقط","حرارة فقط"], answer:0 },
+    { q:"الزهرة هي عضو:", options:["التكاثر في النبات","التنفس","الإخراج","الهضم"], answer:0 },
+    { q:"أي مما يلي ليس من أجزاء الزهرة؟", options:["الورقة","الكأس","التويج","السداة"], answer:0 }
+  ],
+  ch8: [
+    { q:"النسيج المسؤول عن نمو النبات:", options:["الإنشائي","الواقي","الوعائي","الأساسي"], answer:0 },
+    { q:"فقدان الماء من الأوراق:", options:["النتح","البناء الضوئي","التنفس","الامتصاص"], answer:0 },
+    { q:"الأوراق موقع:", options:["البناء الضوئي","امتصاص الماء","التثبيت","التكاثر"], answer:0 },
+    { q:"الجذور تمتص:", options:["الماء والأملاح","الغذاء الجاهز","الضوء","الأكسجين"], answer:0 },
+    { q:"الساق وظيفتها:", options:["الدعم والنقل","البناء الضوئي فقط","امتصاص الماء فقط","التكاثر فقط"], answer:0 },
+    { q:"نبات الصبار تكيف بـ:", options:["تحويل الأوراق إلى أشواك","أوراق عريضة","جذور سطحية","ثغور مفتوحة"], answer:0 },
+    { q:"الجذور الوتدية:", options:["عميقة وقوية","سطحية","هوائية","غير ممتصة"], answer:0 },
+    { q:"الجذور الليفية:", options:["سطحية منتشرة","عميقة","هوائية","قوية"], answer:0 },
+    { q:"الثغور توجد في:", options:["الأوراق","الجذور","الساق فقط","الأزهار"], answer:0 },
+    { q:"الأنسجة الوعائية تشمل:", options:["الخشب واللحاء","البشرة والكامبيوم","الإنشائي والأساسي","الواقي"], answer:0 },
+    { q:"الأنسجة الواقية:", options:["تحمي النبات","تنقل الماء","تنقل الغذاء","تنمو"], answer:0 },
+    { q:"نباتات البيئة المائية:", options:["ثغورها مفتوحة وأوراقها عائمة","أشواك","جذور عميقة","طبقات شمعية"], answer:0 },
+    { q:"الطبقة الشمعية على الأوراق:", options:["تقلل فقدان الماء","تزيد النتح","تمنع الضوء","تجذب الحشرات"], answer:0 },
+    { q:"تكيف نباتات البيئة الجافة:", options:["أشواك وطبقات شمعية","أوراق عريضة","جذور سطحية","ثغور مفتوحة"], answer:0 },
+    { q:"الجذور الهوائية:", options:["تظهر فوق سطح الأرض","تحت الأرض دائماً","غير موجودة","توجد في الصبار فقط"], answer:0 },
+    { q:"النسيج الأساسي:", options:["يقوم بالبناء الضوئي والتخزين","ينقل الماء فقط","يحمل الغذاء","يحمي النبات"], answer:0 },
+    { q:"نمو النبات يحدث في:", options:["القمم النامية","الجذور فقط","الأوراق فقط","الأزهار فقط"], answer:0 },
+    { q:"الثغور تسمح بـ:", options:["تبادل الغازات والنتح","امتصاص الماء","نقل الغذاء","التثبيت"], answer:0 },
+    { q:"الأنسجة الإنشائية توجد في:", options:["القمم النامية","الأوراق الناضجة","الجذور الناضجة","الساق الناضجة"], answer:0 },
+    { q:"أي مما يلي ليس من وظائف الساق؟", options:["البناء الضوئي فقط","الدعم","النقل","التخزين"], answer:0 }
+  ],
+  ch9: [
+    { q:"البناء الضوئي يحدث في:", options:["البلاستيدات الخضراء","الميتوكوندريا","النواة","الرايبوسومات"], answer:0 },
+    { q:"التنفس الخلوي الهوائي يحدث في:", options:["الميتوكوندريا","البلاستيدات","الفجوة","الجدار الخلوي"], answer:0 },
+    { q:"معادلة البناء الضوئي تنتج:", options:["جلوكوز وأكسجين","ماء وثاني أكسيد الكربون","ATP فقط","حمض لاكتيك"], answer:0 },
+    { q:"التنفس اللاهوائي في العضلات ينتج:", options:["حمض لاكتيك","أكسجين","جلوكوز","كلوروفيل"], answer:0 },
+    { q:"عدد ATP من التنفس الهوائي:", options:["36-38","2","4","10"], answer:0 },
+    { q:"عدد ATP من التنفس اللاهوائي:", options:["2","36","38","20"], answer:0 },
+    { q:"الكلوروفيل موجود في:", options:["البلاستيدات الخضراء","الميتوكوندريا","النواة","الفجوة"], answer:0 },
+    { q:"البناء الضوئي يحتاج:", options:["ضوء وماء وCO₂","أكسجين وجلوكوز","ATP","حمض لاكتيك"], answer:0 },
+    { q:"التنفس الخلوي يحتاج:", options:["جلوكوز وأكسجين","ضوء وماء","ثاني أكسيد الكربون فقط","كلوروفيل"], answer:0 },
+    { q:"الميتوكوندريا تنتج:", options:["ATP","جلوكوز","أكسجين","كلوروفيل"], answer:0 },
+    { q:"البناء الضوئي يخزن الطاقة في:", options:["الجلوكوز","ATP","الماء","الأكسجين"], answer:0 },
+    { q:"التنفس الخلوي يحرر الطاقة من:", options:["الجلوكوز","الماء","الأكسجين","الضوء"], answer:0 },
+    { q:"التخمر يحدث في:", options:["غياب الأكسجين","وجود الأكسجين","الضوء","الماء"], answer:0 },
+    { q:"البناء الضوئي يستهلك:", options:["CO₂ والماء","جلوكوز وأكسجين","ATP","حمض لاكتيك"], answer:0 },
+    { q:"التنفس الهوائي يستهلك:", options:["أكسجين وجلوكوز","CO₂ والماء","ضوء","كلوروفيل"], answer:0 },
+    { q:"التنفس الخلوي هو:", options:["تحليل الجلوكوز لإنتاج الطاقة","صنع الجلوكوز","امتصاص الماء","تحويل الضوء"], answer:0 },
+    { q:"أي مما يلي ليس ناتجاً للبناء الضوئي؟", options:["ثاني أكسيد الكربون","الأكسجين","الجلوكوز","الماء (ناتج ثانوي)"], answer:0 },
+    { q:"أي مما يلي ناتج للتنفس الخلوي؟", options:["CO₂ والماء وATP","الجلوكوز","الأكسجين","الضوء"], answer:0 },
+    { q:"التنفس اللاهوائي يحدث في الخميرة وينتج:", options:["إيثانول وCO₂","حمض لاكتيك","أكسجين","جلوكوز"], answer:0 },
+    { q:"الطاقة المخزنة في الجلوكوز تُحرر في:", options:["التنفس الخلوي","البناء الضوئي","النتح","الإنبات"], answer:0 }
+  ]
+};
+
+/* ===================== خلط عشوائي ===================== */
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function shuffleQuestion(q){
+  const indexed=q.options.map((opt,idx)=>({opt,correct:idx===q.answer}));
+  const mixed=shuffle(indexed);
+  return { q:q.q, options:mixed.map(x=>x.opt), answer:mixed.findIndex(x=>x.correct) };
+}
+function buildQuiz(level){
+  let pool=[];
+  const key=`ch${level}`;
+  if(level===1) pool=shuffle(chapterBank.ch1);
+  else if(level===2) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,10),...shuffle(chapterBank.ch2).slice(0,10)]);
+  else if(level===3) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,7),...shuffle(chapterBank.ch2).slice(0,7),...shuffle(chapterBank.ch3).slice(0,6)]);
+  else if(level===4) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,5),...shuffle(chapterBank.ch2).slice(0,5),...shuffle(chapterBank.ch3).slice(0,5),...shuffle(chapterBank.ch4).slice(0,5)]);
+  else if(level===5) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,4),...shuffle(chapterBank.ch2).slice(0,4),...shuffle(chapterBank.ch3).slice(0,4),...shuffle(chapterBank.ch4).slice(0,4),...shuffle(chapterBank.ch5).slice(0,4)]);
+  else if(level===6) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,3),...shuffle(chapterBank.ch2).slice(0,3),...shuffle(chapterBank.ch3).slice(0,3),...shuffle(chapterBank.ch4).slice(0,3),...shuffle(chapterBank.ch5).slice(0,4),...shuffle(chapterBank.ch6).slice(0,4)]);
+  else if(level===7) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,3),...shuffle(chapterBank.ch2).slice(0,3),...shuffle(chapterBank.ch3).slice(0,3),...shuffle(chapterBank.ch4).slice(0,3),...shuffle(chapterBank.ch5).slice(0,3),...shuffle(chapterBank.ch6).slice(0,3),...shuffle(chapterBank.ch7).slice(0,2)]);
+  else if(level===8) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,3),...shuffle(chapterBank.ch2).slice(0,3),...shuffle(chapterBank.ch3).slice(0,3),...shuffle(chapterBank.ch4).slice(0,3),...shuffle(chapterBank.ch5).slice(0,2),...shuffle(chapterBank.ch6).slice(0,2),...shuffle(chapterBank.ch7).slice(0,2),...shuffle(chapterBank.ch8).slice(0,2)]);
+  else if(level===9) pool=shuffle([...shuffle(chapterBank.ch1).slice(0,3),...shuffle(chapterBank.ch2).slice(0,3),...shuffle(chapterBank.ch3).slice(0,2),...shuffle(chapterBank.ch4).slice(0,2),...shuffle(chapterBank.ch5).slice(0,2),...shuffle(chapterBank.ch6).slice(0,2),...shuffle(chapterBank.ch7).slice(0,2),...shuffle(chapterBank.ch8).slice(0,2),...shuffle(chapterBank.ch9).slice(0,2)]);
+  return shuffle(pool.map(shuffleQuestion));
+}
+function buildFinalQuiz(){
+  const keys=["ch1","ch2","ch3","ch4","ch5","ch6","ch7","ch8","ch9"];
+  const all=[];
+  keys.forEach(k=>{
+    all.push(...shuffle(chapterBank[k]).slice(0,5));
+  });
+  return shuffle(all.map(shuffleQuestion));
+}
+
+/* ===================== التطبيق (صفحات منفصلة) ===================== */
+let currentQuiz=null;
+const app=document.getElementById("app");
+
+function goToPage(page){
+  window.scrollTo({top:0,behavior:"smooth"});
+  if(page==="welcome") renderWelcome();
+  else if(page==="home") renderHomeHub();
+  else if(page==="lessonsList") renderLessonsList();
+  else if(page==="examsList") renderExamsList();
+  else if(page.startsWith("lesson")) renderLesson(page);
+  else if(page.startsWith("quiz")) renderQuiz(parseInt(page.slice(-1)));
+  else if(page==="finalQuiz") renderFinalQuiz();
+}
+
+/* 1) صفحة الترحيب فقط */
+function renderWelcome(){
+  app.innerHTML=`
+    <section class="welcome-page">
+      <div class="author">إعداد: سعود الصيعري</div>
+      <h2>👋 أهلاً وسهلاً بك</h2>
+      <p class="lead">مراجعة الأحياء 1-2 — نظام المسارات للسنة الثانية</p>
+      <button class="btn-enter" onclick="goToPage('home')">الدخول إلى الصفحة الرئيسية ➔</button>
+    </section>
+  `;
+}
+
+/* 2) الصفحة الرئيسية: خياران فقط */
+function renderHomeHub(){
+  app.innerHTML=`
+    <section class="hub-page">
+      <h2>الصفحة الرئيسية</h2>
+      <p class="sub">اختر القسم الذي تريد الدخول إليه</p>
+      <div class="hub-grid">
+        <div class="hub-tile" onclick="goToPage('lessonsList')">
+          <div class="icon">📗</div>
+          <h3>الدروس</h3>
+          <p>اختر الفصل الذي تريد دراسته (9 فصول)</p>
+        </div>
+        <div class="hub-tile exams" onclick="goToPage('examsList')">
+          <div class="icon">📝</div>
+          <h3>الاختبارات</h3>
+          <p>اختبارات الفصول التراكمية + الاختبار الشامل</p>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:26px">
+        <button class="back-btn" onclick="goToPage('welcome')">⬅ رجوع للترحيب</button>
+      </div>
+    </section>
+  `;
+}
+
+/* 3) صفحة قائمة الدروس (9 فصول) */
+function renderLessonsList(){
+  const items = [
+    ["lesson1","الفصل الأول: شوكيات الجلد واللافقاريات الحبلية"],
+    ["lesson2","الفصل الثاني: الأسماك والبرمائيات"],
+    ["lesson3","الفصل الثالث: الزواحف والطيور"],
+    ["lesson4","الفصل الرابع: الثدييات"],
+    ["lesson5","الفصل الخامس: مقدمة في النباتات"],
+    ["lesson6","الفصل السادس: استجابات النباتات وهرموناتها"],
+    ["lesson7","الفصل السابع: تكاثر النباتات"],
+    ["lesson8","الفصل الثامن: تنوع النباتات وتكيفاتها"],
+    ["lesson9","الفصل التاسع: الطاقة الخلوية"]
+  ];
+  app.innerHTML=`
+    <section class="list-page">
+      <div class="top-back">
+        <h2>📗 الدروس (9 فصول)</h2>
+        <button class="back-btn" onclick="goToPage('home')">⬅ رجوع</button>
+      </div>
+      <p class="hint">اختر الفصل (لكل درس: المهم + الملخص + 4 أسئلة تجريبية):</p>
+      <div class="page-list">
+        ${items.map(([key,title])=>`
+          <button class="page-btn" onclick="goToPage('${key}')">
+            ${title}
+            <span class="desc">ملخص + 4 أسئلة تجريبية</span>
+          </button>
+        `).join("")}
+      </div>
+    </section>
+  `;
+}
+
+/* 4) صفحة قائمة الاختبارات */
+function renderExamsList(){
+  app.innerHTML=`
+    <section class="list-page">
+      <div class="top-back">
+        <h2>📝 الاختبارات</h2>
+        <button class="back-btn" onclick="goToPage('home')">⬅ رجوع</button>
+      </div>
+      <p class="hint">اختر الاختبار (الأسئلة عشوائية في كل مرة):</p>
+      <div class="page-list">
+        <button class="page-btn exam-btn" onclick="goToPage('quiz1')">اختبار الفصل الأول<span class="desc">20 سؤالاً</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz2')">اختبار الفصل الثاني — تراكمي<span class="desc">20 سؤالاً (فصل 1 + 2)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz3')">اختبار الفصل الثالث — تراكمي<span class="desc">20 سؤالاً (فصول 1–3)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz4')">اختبار الفصل الرابع — تراكمي<span class="desc">20 سؤالاً (فصول 1–4)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz5')">اختبار الفصل الخامس — تراكمي<span class="desc">20 سؤالاً (فصول 1–5)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz6')">اختبار الفصل السادس — تراكمي<span class="desc">20 سؤالاً (فصول 1–6)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz7')">اختبار الفصل السابع — تراكمي<span class="desc">20 سؤالاً (فصول 1–7)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz8')">اختبار الفصل الثامن — تراكمي<span class="desc">20 سؤالاً (فصول 1–8)</span></button>
+        <button class="page-btn exam-btn" onclick="goToPage('quiz9')">اختبار الفصل التاسع — تراكمي<span class="desc">20 سؤالاً (فصول 1–9)</span></button>
+        <button class="page-btn final-btn" onclick="goToPage('finalQuiz')">🏆 الاختبار الشامل<span class="desc">40 سؤالاً من جميع الفصول</span></button>
+      </div>
+    </section>
+  `;
+}
+
+/* 5) صفحة الدرس */
+function renderLesson(key){
+  const l=lessons[key];
+  if(!l) return;
+  const practiceHTML=`
+    <div class="practice-box">
+      <h3>🧪 جرّب بنفسك (4 أسئلة تجريبية)</h3>
+      ${l.practice.map((p,idx)=>`
+        <div class="practice-q" id="pq-${key}-${idx}">
+          <div class="pq-title">سؤال ${idx+1}: ${p.q}</div>
+          <div class="pq-options">
+            ${p.options.map((opt,j)=>`<button class="pq-opt" onclick="checkPractice('${key}',${idx},${j})">${opt}</button>`).join("")}
+          </div>
+          <div class="pq-feedback" id="fb-${key}-${idx}"></div>
+          <button class="solution-btn" onclick="toggleSolution('${key}-${idx}')">💡 عرض الحل</button>
+          <div class="solution-content" id="sol-${key}-${idx}">${p.solution}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+  app.innerHTML=`
+    <div class="top-back">
+      <button class="back-btn" onclick="goToPage('lessonsList')">⬅ رجوع للدروس</button>
+      <button class="back-btn" onclick="goToPage('home')">🏠 الرئيسية</button>
+    </div>
+    <div class="lesson-head">
+      <h2>${l.title}</h2>
+      <span class="tag">${l.tag}</span>
+    </div>
+    <div class="split">
+      <div class="side-box important">
+        <span class="box-title">⭐ المهم</span>
+        ${l.important}
+      </div>
+      <div class="side-box summary">
+        <span class="box-title">📋 الملخص</span>
+        ${l.summary}
+      </div>
+    </div>
+    ${practiceHTML}
+    <div class="actions">
+      <button class="btn btn-main" onclick="goToPage('quiz${key.slice(-1)}')">✏️ ابدأ اختبار الفصل</button>
+    </div>
+  `;
+}
+
+function checkPractice(lessonKey,qIdx,optIdx){
+  const q=lessons[lessonKey].practice[qIdx];
+  const box=document.getElementById(`pq-${lessonKey}-${qIdx}`);
+  const fb=document.getElementById(`fb-${lessonKey}-${qIdx}`);
+  const btns=box.querySelectorAll(".pq-opt");
+  btns.forEach(b=>b.disabled=true);
+  btns[q.answer].classList.add("correct");
+  if(optIdx===q.answer){
+    fb.textContent="✅ إجابة صحيحة! أحسنت.";
+    fb.className="pq-feedback ok";
+  } else {
+    btns[optIdx].classList.add("wrong");
+    fb.textContent="❌ إجابة غير صحيحة. راجع الحل بالأسفل.";
+    fb.className="pq-feedback no";
+  }
+  document.getElementById(`sol-${lessonKey}-${qIdx}`).classList.add("show");
+}
+function toggleSolution(id){
+  document.getElementById(`sol-${id}`).classList.toggle("show");
+}
+
+/* 6) صفحة الاختبار */
+function renderQuiz(level){
+  const questions=buildQuiz(level);
+  currentQuiz={key:`quiz${level}`,questions,answers:new Array(questions.length).fill(null),submitted:false};
+  renderQuizUI();
+}
+function renderFinalQuiz(){
+  const questions=buildFinalQuiz();
+  currentQuiz={key:"finalQuiz",questions,answers:new Array(questions.length).fill(null),submitted:false};
+  renderQuizUI();
+}
+function renderQuizUI(){
+  const {key,questions,answers,submitted}=currentQuiz;
+  const titles={
+    quiz1:"اختبار الفصل الأول (20 سؤالاً)",
+    quiz2:"اختبار الفصل الثاني — تراكمي (20 سؤالاً)",
+    quiz3:"اختبار الفصل الثالث — تراكمي (20 سؤالاً)",
+    quiz4:"اختبار الفصل الرابع — تراكمي (20 سؤالاً)",
+    quiz5:"اختبار الفصل الخامس — تراكمي (20 سؤالاً)",
+    quiz6:"اختبار الفصل السادس — تراكمي (20 سؤالاً)",
+    quiz7:"اختبار الفصل السابع — تراكمي (20 سؤالاً)",
+    quiz8:"اختبار الفصل الثامن — تراكمي (20 سؤالاً)",
+    quiz9:"اختبار الفصل التاسع — تراكمي (20 سؤالاً)",
+    finalQuiz:"الاختبار الشامل (40 سؤالاً)"
+  };
+  let html=`
+    <div class="top-back">
+      <button class="back-btn" onclick="goToPage('examsList')">⬅ رجوع للاختبارات</button>
+      <button class="back-btn" onclick="goToPage('home')">🏠 الرئيسية</button>
+    </div>
+    <div class="quiz-head"><h2>${titles[key]}</h2><span class="count">${questions.length} سؤال</span></div>
+  `;
+  questions.forEach((q,i)=>{
+    html+=`
+      <div class="question">
+        <div class="q-text"><span class="q-num">${i+1}</span><span>${q.q}</span></div>
+        <div class="options">
+          ${q.options.map((opt,j)=>{
+            let cls="option";
+            if(submitted){
+              cls+=" disabled";
+              if(j===q.answer)cls+=" correct";
+              else if(answers[i]===j)cls+=" wrong";
+            }
+            return `<button class="${cls}" onclick="selectAnswer(${i},${j})">${opt}</button>`;
+          }).join("")}
+        </div>
+      </div>`;
+  });
+  html+=`<div class="actions">${
+    !submitted
+      ? `<button class="btn btn-gold" onclick="submitQuiz()">✅ تسليم الاختبار</button>`
+      : `<button class="btn btn-main" onclick="goToPage('${key}')">🔁 إعادة الاختبار (أسئلة جديدة)</button>
+         <button class="btn btn-outline" onclick="goToPage('examsList')">📝 الاختبارات</button>`
+  }</div>`;
+  app.innerHTML=html;
+  if(submitted) showResult();
+}
+function selectAnswer(q,o){
+  if(currentQuiz.submitted) return;
+  currentQuiz.answers[q]=o;
+  renderQuizUI();
+}
+function submitQuiz(){
+  const un=currentQuiz.answers.filter(a=>a===null).length;
+  if(un>0 && !confirm(`لديك ${un} سؤالاً بدون إجابة. هل تريد التسليم؟`)) return;
+  currentQuiz.submitted=true;
+  renderQuizUI();
+}
+function showResult(){
+  const {questions,answers}=currentQuiz;
+  let correct=0;
+  questions.forEach((q,i)=>{ if(answers[i]===q.answer) correct++; });
+  const total=questions.length;
+  const percent=Math.round((correct/total)*100);
+  const pass=percent>=60;
+  const box=`
+    <div class="result-box">
+      <h2>${pass?"🎉 مبروك! اجتزت الاختبار":"😔 لم تجتز الاختبار"}</h2>
+      <div class="score ${pass?"pass":"fail"}">${percent}%</div>
+      <p>أجبت بشكل صحيح على ${correct} من ${total} سؤالاً</p>
+      <div class="actions">
+        <button class="btn btn-main" onclick="goToPage('${currentQuiz.key}')">🔁 إعادة الاختبار</button>
+        <button class="btn btn-outline" onclick="goToPage('examsList')">📝 الاختبارات</button>
+      </div>
+    </div>`;
+  app.insertAdjacentHTML("afterbegin",box);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* بدء التطبيق */
+renderWelcome();
+</script>
+</body>
+</html>
